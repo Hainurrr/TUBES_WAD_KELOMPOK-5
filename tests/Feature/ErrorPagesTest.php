@@ -69,5 +69,14 @@ class ErrorPagesTest extends TestCase
         $this->assertStringContainsString('Akan Segera Pulih', $html503);
         $this->assertStringNotContainsString('cdn.jsdelivr.net', $html503);
         $this->assertStringNotContainsString('fonts.googleapis.com', $html503);
+
+        $html419 = view('errors.419')->render();
+
+        $this->assertStringContainsString('419', $html419);
+        $this->assertStringContainsString('Sesi formulir telah berakhir.', $html419);
+        $this->assertStringContainsString('Muat Ulang Halaman', $html419);
+        $this->assertStringContainsString('Masuk ke Akun', $html419);
+        $this->assertStringNotContainsString('cdn.jsdelivr.net', $html419);
+        $this->assertStringNotContainsString('fonts.googleapis.com', $html419);
     }
 }
